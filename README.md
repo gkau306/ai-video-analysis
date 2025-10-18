@@ -1,6 +1,6 @@
 # 🎥 AI Video Analysis Pipeline
 
-A comprehensive AI-powered video analysis system that processes videos to extract transcription, detect objects, analyze sentiment, and generate question-answer pairs. Built for the Goldenset AI Intern position application.
+A comprehensive AI-powered video analysis system that processes videos to extract transcription, detect objects, analyze sentiment, and generate question-answer pairs.
 
 ## 🚀 Project Overview
 
@@ -9,7 +9,7 @@ This project implements a complete video analysis pipeline using OpenAI's GPT-4o
 ## 🏗️ Architecture & Approach
 
 ### Modular Design Philosophy
-I approached this problem by breaking it down into distinct, reusable modules:
+This project uses a modular approach, breaking down the video analysis into distinct, reusable components:
 
 1. **`transcription.py`** - Handles audio extraction and speech-to-text conversion
 2. **`object_detection.py`** - Analyzes video frames to detect visual objects
@@ -304,17 +304,12 @@ See `API_DOCS.md` for complete API documentation.
 
 ## 🏆 Conclusion
 
-This project demonstrates a comprehensive understanding of AI integration, software architecture, and production-ready development practices. The modular design allows for easy extension and maintenance, while the comprehensive test suite ensures reliability. The innovative combination of visual and textual sentiment analysis showcases advanced AI application skills.
+This project demonstrates comprehensive AI integration, software architecture, and production-ready development practices. The modular design allows for easy extension and maintenance, while the comprehensive test suite ensures reliability. The innovative combination of visual and textual sentiment analysis showcases advanced AI application capabilities.
 
 The system successfully processes videos to extract meaningful insights while maintaining efficiency and cost-effectiveness through intelligent API usage and optimization strategies.
 
 ---
 
-**CodeSandbox Link**: [Your CodeSandbox Link Here]
-
-**Email**: kia@goldenset.com  
-**Subject**: SOT:AI:Gurleen_Kaur
+**Repository**: [https://github.com/gkau306/ai-video-analysis.git](https://github.com/gkau306/ai-video-analysis.git)
 
 ---
-
-*Built with ❤️ for the Goldenset AI Intern position*
