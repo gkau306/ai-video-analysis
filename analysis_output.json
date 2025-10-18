@@ -1,0 +1,165 @@
+{
+  "video_file": "AI_Intern_Project.mp4",
+  "processing_time_seconds": 67.12,
+  "transcription": "Cooking the perfect steak is not always easy, but if you follow these tips I learned at culinary school, it'll be a whole lot easier. Today I'm using a beautiful thick cut New York strip. If you like it medium rare, the thicker the better. Next give it a generous coating of salt and pepper all over from high above. Grab a good pan, get it nice and hot, then add some neutral oil and add the steak fat down. Once the fat is rendered, rotate it onto its side. To get a beautiful even sear, apply some gentle even pressure. After a few minutes, take a peek and flip when it's a deep golden brown. Immediately add a knob of butter, aromatics, and begin basting the steak. To finish cooking it, transfer it into a 375 degree oven for five minutes or so. In the meantime, use the pan drippings to make a quick red wine pan sauce by sautéing some shallots, deglazing with red wine, and once it's out sec, add some stock and reduce by 75%. Finish it off with cold butter, and most importantly, rest the steak a few minutes so the juices don't run. Then you're ready to slice, admire the beautiful cook, and plate and enjoy your steak.",
+  "qa_pairs": [
+    {
+      "question": "What is the main topic of the video?",
+      "answer": "The main topic of the video is how to cook the perfect steak, specifically a thick cut New York strip.",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What seasoning should be applied to the steak before cooking?",
+      "answer": "The steak should be generously coated with salt and pepper all over from high above.",
+      "difficulty": "easy"
+    },
+    {
+      "question": "What cooking technique is recommended for achieving an even sear on the steak?",
+      "answer": "To achieve an even sear, you should apply gentle even pressure while rotating the steak onto its side after the fat has rendered.",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What temperature should the oven be set to for finishing the steak?",
+      "answer": "The oven should be set to 375 degrees Fahrenheit for finishing the steak.",
+      "difficulty": "medium"
+    },
+    {
+      "question": "What is the purpose of resting the steak after cooking?",
+      "answer": "Resting the steak allows the juices to redistribute, preventing them from running out when the steak is sliced.",
+      "difficulty": "complex"
+    }
+  ],
+  "detected_objects": [
+    "apron",
+    "counter",
+    "plate",
+    "flame",
+    "cabinet",
+    "hand",
+    "pepper mill",
+    "countertop",
+    "woman",
+    "pot",
+    "meat",
+    "strainer",
+    "spoon",
+    "stove",
+    "utensils",
+    "kitchen stove",
+    "light",
+    "pan",
+    "tongs",
+    "steak",
+    "finger",
+    "salt",
+    "hands",
+    "necklace",
+    "bubbles",
+    "oil",
+    "kitchen",
+    "liquid",
+    "pots",
+    "cabinets"
+  ],
+  "sentiment_analysis": {
+    "overall_sentiment": "positive",
+    "visual_sentiment": "positive",
+    "text_sentiment": "positive",
+    "sentiments_agree": true,
+    "confidence": "high",
+    "visual_analysis": {
+      "overall_visual_sentiment": "positive",
+      "confidence": 0.6,
+      "sentiment_distribution": {
+        "positive": 3,
+        "negative": 0,
+        "neutral": 2,
+        "mixed": 0
+      },
+      "total_frames_analyzed": 5,
+      "dominant_energy_level": "medium",
+      "common_moods": [
+        "focused and engaging",
+        "focused and engaged in cooking",
+        "focused on cooking",
+        "focused and engaged"
+      ],
+      "atmospheres": [
+        "warm and inviting, typical of a cooking environment",
+        "homey and warm, with a hint of culinary excitement",
+        "warm and inviting kitchen setting",
+        "homey kitchen environment with a sense of activity",
+        "homey and casual kitchen setting"
+      ],
+      "frame_by_frame": [
+        {
+          "visual_sentiment": "positive",
+          "mood": "focused and engaging",
+          "atmosphere": "warm and inviting, typical of a cooking environment",
+          "facial_emotions": "no faces visible",
+          "body_language": "no people visible",
+          "color_mood": "rich and warm tones, with browns and reds predominating",
+          "energy_level": "medium",
+          "professionalism": "moderate"
+        },
+        {
+          "visual_sentiment": "positive",
+          "mood": "focused and engaged",
+          "atmosphere": "warm and inviting kitchen setting",
+          "facial_emotions": [
+            "concentration"
+          ],
+          "body_language": "active and purposeful movements while seasoning the steak",
+          "color_mood": "earthy tones with warm highlights",
+          "energy_level": "medium",
+          "professionalism": "moderate"
+        },
+        {
+          "visual_sentiment": "neutral",
+          "mood": "focused and engaged in cooking",
+          "atmosphere": "homey kitchen environment with a sense of activity",
+          "facial_emotions": [
+            "no faces visible"
+          ],
+          "body_language": "concentrated posture, actively handling cooking equipment",
+          "color_mood": "warm and inviting with soft lighting",
+          "energy_level": "medium",
+          "professionalism": "casual"
+        },
+        {
+          "visual_sentiment": "positive",
+          "mood": "focused and engaged",
+          "atmosphere": "homey and warm, with a hint of culinary excitement",
+          "facial_emotions": [
+            "concentration"
+          ],
+          "body_language": "active and purposeful, with hands engaged in cooking",
+          "color_mood": "warm tones with a mix of browns and blues",
+          "energy_level": "medium",
+          "professionalism": "casual"
+        },
+        {
+          "visual_sentiment": "neutral",
+          "mood": "focused on cooking",
+          "atmosphere": "homey and casual kitchen setting",
+          "facial_emotions": "no faces visible",
+          "body_language": "hand pointing towards the food",
+          "color_mood": "warm tones with browns and metallics",
+          "energy_level": "medium",
+          "professionalism": "casual"
+        }
+      ]
+    },
+    "text_analysis": {
+      "text_sentiment": "positive",
+      "confidence": 0.95,
+      "tone": "instructional",
+      "emotions": [
+        "satisfaction",
+        "enthusiasm",
+        "excitement"
+      ]
+    },
+    "summary": "Visual: positive, Text: positive, Overall: positive"
+  }
+}

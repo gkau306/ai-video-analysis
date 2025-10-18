@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Analysis API - Frontend</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+            color: #555;
+        }
+        input[type="file"], input[type="number"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        input[type="number"] {
+            width: 100px;
+        }
+        button {
+            background-color: #007bff;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .loading {
+            display: none;
+            text-align: center;
+            margin: 20px 0;
+        }
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #007bff;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 2s linear infinite;
+            margin: 0 auto 10px;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .result {
+            margin-top: 30px;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 5px;
+            border-left: 4px solid #007bff;
+        }
+        .error {
+            background-color: #f8d7da;
+            border-left-color: #dc3545;
+            color: #721c24;
+        }
+        .success {
+            background-color: #d4edda;
+            border-left-color: #28a745;
+            color: #155724;
+        }
+        .json-output {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            padding: 15px;
+            margin-top: 15px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+        .parameters {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        .parameter-group {
+            display: flex;
+            flex-direction: column;
+        }
+        .parameter-group label {
+            margin-bottom: 5px;
+        }
+        .parameter-group input {
+            margin-bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎥 Video Analysis API</h1>
+        
+        <form id="uploadForm">
+            <div class="form-group">
+                <label for="videoFile">Select Video File:</label>
+                <input type="file" id="videoFile" accept=".mp4,.avi,.mov,.mkv,.wmv,.flv" required>
+                <small>Supported formats: MP4, AVI, MOV, MKV, WMV, FLV (Max: 100MB)</small>
+            </div>
+            
+            <div class="parameters">
+                <div class="parameter-group">
+                    <label for="numQAPairs">QA Pairs:</label>
+                    <input type="number" id="numQAPairs" min="1" max="20" value="5">
+                </div>
+                
+                <div class="parameter-group">
+                    <label for="maxFrames">Max Frames:</label>
+                    <input type="number" id="maxFrames" min="1" max="20" value="5">
+                </div>
+                
+                <div class="parameter-group">
+                    <label for="delay">Delay (seconds):</label>
+                    <input type="number" id="delay" min="1" max="10" value="2">
+                </div>
+            </div>
+            
+            <button type="submit" id="analyzeBtn">🚀 Analyze Video</button>
+        </form>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p>Processing video... This may take a few minutes.</p>
+        </div>
+        
+        <div id="result"></div>
+    </div>
+
+    <script>
+        document.getElementById('uploadForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const videoFile = document.getElementById('videoFile').files[0];
+            const numQAPairs = document.getElementById('numQAPairs').value;
+            const maxFrames = document.getElementById('maxFrames').value;
+            const delay = document.getElementById('delay').value;
+            
+            if (!videoFile) {
+                showResult('Please select a video file.', 'error');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loading').style.display = 'block';
+            document.getElementById('analyzeBtn').disabled = true;
+            document.getElementById('result').innerHTML = '';
+            
+            // Create form data
+            const formData = new FormData();
+            formData.append('video', videoFile);
+            formData.append('num_qa_pairs', numQAPairs);
+            formData.append('max_frames', maxFrames);
+            formData.append('delay', delay);
+            
+            try {
+                const response = await fetch('http://localhost:5002/analyze', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const result = await response.json();
+                
+                if (response.ok) {
+                    showResult('✅ Video analysis completed successfully!', 'success');
+                    showJSONResult(result);
+                } else {
+                    showResult(`❌ Error: ${result.error || 'Unknown error'}`, 'error');
+                    if (result.message) {
+                        showResult(`Details: ${result.message}`, 'error');
+                    }
+                }
+            } catch (error) {
+                showResult(`❌ Network error: ${error.message}`, 'error');
+            } finally {
+                // Hide loading
+                document.getElementById('loading').style.display = 'none';
+                document.getElementById('analyzeBtn').disabled = false;
+            }
+        });
+        
+        function showResult(message, type) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = `<div class="result ${type}">${message}</div>`;
+        }
+        
+        function showJSONResult(data) {
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML += `
+                <div class="result success">
+                    <h3>📊 Analysis Results:</h3>
+                    <div class="json-output">${JSON.stringify(data, null, 2)}</div>
+                    <p><strong>File ID:</strong> ${data.api_info?.file_id || 'N/A'}</p>
+                    <p><strong>Processing Time:</strong> ${data.processing_time_seconds || 'N/A'} seconds</p>
+                </div>
+            `;
+        }
+        
+        // Check API health on page load
+        fetch('http://localhost:5002/health')
+            .then(response => response.json())
+            .then(data => {
+                console.log('API Health:', data);
+            })
+            .catch(error => {
+                console.error('API Health Check Failed:', error);
+                showResult('⚠️ Warning: Could not connect to API server. Make sure it\'s running on http://localhost:5002', 'error');
+            });
+    </script>
+</body>
+</html>
